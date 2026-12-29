@@ -179,6 +179,8 @@ func TestInstanceDeleteWait_Cases(t *testing.T) {
 					n := getCalls.Add(1)
 					if tc.cancelAfterGet > 0 && n >= tc.cancelAfterGet {
 						cancel()
+						<-r.Context().Done()
+						return
 					}
 					w.WriteHeader(tc.getStatus)
 					if tc.getStatus == http.StatusOK {
