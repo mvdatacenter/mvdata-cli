@@ -77,6 +77,7 @@ func newInstanceGetCmd() *cobra.Command {
 
 func newInstanceDeleteCmd() *cobra.Command {
 	var name string
+	var wait bool
 	cmd := &cobra.Command{
 		Use:   "delete",
 		Short: "Delete an instance",
@@ -85,14 +86,19 @@ func newInstanceDeleteCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := client.DeleteInstance(context.Background(), name); err != nil {
-				return fmt.Errorf("deleting instance: %w", err)
+			if err := deleteInstance(cmd.Context(), client, name, wait); err != nil {
+				return err
 			}
-			fmt.Fprintf(cmd.OutOrStdout(), "Instance %q deleted\n", name)
+			if wait {
+				fmt.Fprintf(cmd.OutOrStdout(), "Instance %q deleted\n", name)
+				return nil
+			}
+			fmt.Fprintf(cmd.OutOrStdout(), "Instance %q is being deleted\n", name)
 			return nil
 		},
 	}
 	cmd.Flags().StringVar(&name, "name", "", "Instance name (required)")
+	cmd.Flags().BoolVar(&wait, "wait", false, "Wait until the instance is deleted (times out after 65m)")
 	cmd.MarkFlagRequired("name")
 	return cmd
 }

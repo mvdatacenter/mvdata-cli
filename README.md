@@ -59,7 +59,7 @@ mvdata subnet delete   --name <name>
 
 mvdata instance create --name <name> --vpc <vpc> --type <type> --key <key>
 mvdata instance get    --name <name> --vpc <vpc>
-mvdata instance delete --name <name> --vpc <vpc>
+mvdata instance delete --name <name> [--wait]
 
 mvdata key create      --name <name> --key <public-key>
 mvdata key get         --name <name>

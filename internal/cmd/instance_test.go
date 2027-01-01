@@ -90,8 +90,8 @@ func TestInstanceDelete(t *testing.T) {
 	if gotPath != "/instances/web-01" {
 		t.Errorf("expected /instances/web-01, got %s", gotPath)
 	}
-	if !strings.Contains(out, "deleted") {
-		t.Errorf("expected output to contain 'deleted', got: %s", out)
+	if !strings.Contains(out, "is being deleted") {
+		t.Errorf("expected output to contain 'is being deleted', got: %s", out)
 	}
 }
 
