@@ -29,7 +29,7 @@ go install github.com/mvdatacenter/mvdata-cli@latest
 
 ### From release
 
-Download the latest binary from the [releases page](https://github.com/mvdatacenter/mvdata-cli/releases). Builds are available for Linux, macOS, and Windows (amd64 + arm64).
+Download the latest binary from the [releases page](https://github.com/mvdatacenter/mvdata-cli/releases), built for Linux, macOS, and Windows (amd64 + arm64). [docs/upgrading.md](docs/upgrading.md) lists breaking changes.
 
 ## Authentication
 
@@ -58,7 +58,7 @@ mvdata subnet get      --name <name>
 mvdata subnet delete   --name <name>
 
 mvdata instance create --name <name> --vpc <vpc> --type <type> --key <key>
-mvdata instance get    --name <name> --vpc <vpc>
+mvdata instance get    --name <name>
 mvdata instance delete --name <name> [--wait]
 
 mvdata key create      --name <name> --key <public-key>
